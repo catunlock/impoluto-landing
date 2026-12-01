@@ -25,8 +25,8 @@ const cssFile = `assets/styles.${hash(css)}.css`;
 const jsFile = `assets/main.${hash(js)}.js`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// Where the site is served. On GitHub Pages without a custom domain it lives under a path
-// (https://catunlock.github.io/impoluto-landing), so the workflow passes SITE_URL and BASE_PATH.
+// Where the site is served (site.config.js). SITE_URL and BASE_PATH can override it, e.g. to
+// build a copy that lives under a sub-path.
 const siteUrl = (process.env.SITE_URL || site.siteUrl).replace(/\/$/, '');
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
 const abs = (p) => siteUrl + p;
