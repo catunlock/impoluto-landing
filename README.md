@@ -79,9 +79,9 @@ misma cuenta que tiene el dominio y su DNS.
 4. Vercel saca el certificado HTTPS solo. Los dominios `.app` solo funcionan con HTTPS, así
    que hasta que el certificado esté listo el navegador no abrirá la web.
 
-## La app en app.impoluto.app
+## La app en casa.impoluto.app
 
 Los botones «Create your home» / «Crear mi casa» llevan a la app publicada,
-`https://app.impoluto.app` (`appUrl` en `site.config.js`, el mismo dominio que `brand.json`
+`https://casa.impoluto.app` (`appUrl` en `site.config.js`, el mismo dominio que `brand.json`
 en el repo de la app), también en Cloudflare Pages. Si la app va en otra dirección, cambia
 `appUrl` y vuelve a publicar.
