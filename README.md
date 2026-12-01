@@ -53,6 +53,19 @@ pone ese prefijo a todas las rutas). Para servirla en **impoluto.app**:
    a `catunlock.github.io`.
 3. Vuelve a lanzar el workflow para que las rutas y las URL canónicas pasen a impoluto.app.
 
+## En Cloudflare Pages (donde está publicada)
+
+Desde diciembre de 2026 la landing se sirve en **impoluto.app** desde Cloudflare Pages, en la
+misma cuenta que tiene el dominio y su DNS.
+
+1. **Workers & Pages → Create → Pages → Connect to Git**, repo `catunlock/impoluto-landing`,
+   rama `main`. Build command `node build.mjs`, output directory `dist`, sin framework.
+   Cada push a `main` publica y cada PR tiene su vista previa.
+2. **Custom domains**: `impoluto.app` y `www.impoluto.app`. Cloudflare crea los registros DNS
+   y el certificado solo. Para que `www` vaya a la raíz, una regla de **Redirect Rules** en la
+   zona (`www.impoluto.app/*` → `https://impoluto.app/${1}`, 301).
+3. Las cabeceras que daba `vercel.json` están en `public/_headers`.
+
 ## O en Vercel
 
 1. En Vercel, **Add New → Project** e importa `catunlock/impoluto-landing`. No hay que tocar
@@ -69,7 +82,6 @@ pone ese prefijo a todas las rutas). Para servirla en **impoluto.app**:
 ## La app en app.impoluto.app
 
 Los botones «Create your home» / «Crear mi casa» llevan a la app publicada,
-`https://impoluto-sepia.vercel.app` (`appUrl` en `site.config.js`, el mismo dominio que
-`brand.json` en el repo de la app). Para pasarla a `app.impoluto.app`, en el proyecto de Vercel de la **app**
-(no en este) añade el dominio `app.impoluto.app` y en el DNS un `CNAME` de `app` a
-`cname.vercel-dns.com`. Si la app va en otra dirección, cambia `appUrl` y vuelve a publicar.
+`https://app.impoluto.app` (`appUrl` en `site.config.js`, el mismo dominio que `brand.json`
+en el repo de la app), también en Cloudflare Pages. Si la app va en otra dirección, cambia
+`appUrl` y vuelve a publicar.
